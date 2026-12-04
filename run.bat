@@ -23,20 +23,19 @@ if errorlevel 1 (
 
 echo [1/4] Checking Ollama...
 curl -s -m 2 http://127.0.0.1:11434/api/tags >nul 2>&1
-if errorlevel 1 (
-  echo      Starting Ollama...
-  start "" /min ollama serve
-  set /a tries=0
-  :waitollama
-  timeout /t 1 /nobreak >nul
-  curl -s -m 2 http://127.0.0.1:11434/api/tags >nul 2>&1
-  if not errorlevel 1 goto ollamaready
-  set /a tries+=1
-  if !tries! lss 30 goto waitollama
-  echo [X] Ollama did not start. Open the Ollama app manually and run this again.
-  pause
-  exit /b 1
-)
+if not errorlevel 1 goto ollamaready
+echo      Starting Ollama...
+start "" /min ollama serve
+set /a tries=0
+:waitollama
+timeout /t 1 /nobreak >nul
+curl -s -m 2 http://127.0.0.1:11434/api/tags >nul 2>&1
+if not errorlevel 1 goto ollamaready
+set /a tries+=1
+if !tries! lss 30 goto waitollama
+echo [X] Ollama did not start. Open the Ollama app manually and run this again.
+pause
+exit /b 1
 :ollamaready
 echo      Ollama is running.
 
